@@ -2,6 +2,18 @@ variable "name" {
   type = string
 }
 
+variable "dns_prefix" {
+  type = string
+}
+
+variable "node_pool_name" {
+  type = string
+}
+
+variable "identity_type" {
+  type = string
+}
+
 variable "location" {
   type = string
 }

@@ -1,28 +1,28 @@
 resource "azurerm_virtual_network" "main" {
-  name                = "vnet-${var.name}"
+  name                = var.name
   location            = var.location
   resource_group_name = var.resource_group_name
-  address_space       = ["10.0.0.0/16"]
+  address_space       = var.address_space
   tags                = var.tags
 }
 
 resource "azurerm_subnet" "aks" {
-  name                 = "snet-aks"
+  name                 = var.aks_subnet_name
   resource_group_name  = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = ["10.0.1.0/24"]
+  address_prefixes     = var.aks_subnet_address_prefixes
 }
 
 resource "azurerm_subnet" "apps" {
-  name                 = "snet-apps"
+  name                 = var.apps_subnet_name
   resource_group_name  = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = ["10.0.2.0/24"]
+  address_prefixes     = var.apps_subnet_address_prefixes
   delegation {
-    name = "appservice"
+    name = var.apps_subnet_delegation_name
     service_delegation {
-      name    = "Microsoft.Web/serverFarms"
-      actions = ["Microsoft.Network/virtualNetworks/subnets/action"]
+      name    = var.apps_subnet_delegation_service
+      actions = var.apps_subnet_delegation_actions
     }
   }
 }

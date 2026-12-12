@@ -18,11 +18,14 @@ The environment is designed for a demo or proof-of-concept deployment and includ
 ## Directory layout
 
 - `main.tf` - project composition and module wiring
+- `local.tf` - project-level local values
 - `variables.tf` - project-level variables
 - `outputs.tf` - project-level outputs
 - `providers.tf` - Terraform provider setup
 - `tfvars/terraform-dev.tfvars` - environment-specific values
 - `../modules/` - reusable Terraform modules including `appinsights`
+
+Module resource names and Azure service settings are supplied through the project variables and environment-specific tfvars file. Update those values when configuring another environment.
 
 ## Prerequisites
 
@@ -86,7 +89,7 @@ terraform destroy -var-file="./tfvars/terraform-dev.tfvars"
 
 The file `tfvars/terraform-dev.tfvars` contains the values for this environment. Update it before deployment.
 
-Example:
+Example (the tfvars file also contains module-specific resource names and settings):
 
 ```hcl
 project        = "secure-platform"

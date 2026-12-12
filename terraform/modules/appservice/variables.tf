@@ -2,6 +2,26 @@ variable "name" {
   type = string
 }
 
+variable "service_plan_name" {
+  type = string
+}
+
+variable "os_type" {
+  type = string
+}
+
+variable "sku_name" {
+  type = string
+}
+
+variable "https_only" {
+  type = bool
+}
+
+variable "minimum_tls_version" {
+  type = string
+}
+
 variable "location" {
   type = string
 }

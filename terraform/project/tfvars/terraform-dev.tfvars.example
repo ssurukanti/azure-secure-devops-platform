@@ -4,8 +4,74 @@ environment    = "dev"
 location       = "Central US"
 aks_node_count = 2
 aks_node_size  = "Standard_B2s"
+resource_group_name_prefix = "rg-"
 tags = {
   project     = "azure-secure-devops-platform"
   environment = "dev"
   managed_by  = "terraform"
+}
+
+log_analytics = {
+  name              = "log-secure-platform-dev"
+  sku               = "PerGB2018"
+  retention_in_days = 30
+}
+
+vnet = {
+  name                           = "vnet-secure-platform-dev"
+  address_space                  = ["10.0.0.0/16"]
+  aks_subnet_name                = "snet-aks"
+  aks_subnet_address_prefixes    = ["10.0.1.0/24"]
+  apps_subnet_name               = "snet-apps"
+  apps_subnet_address_prefixes   = ["10.0.2.0/24"]
+  apps_subnet_delegation_name    = "appservice"
+  apps_subnet_delegation_service = "Microsoft.Web/serverFarms"
+  apps_subnet_delegation_actions = ["Microsoft.Network/virtualNetworks/subnets/action"]
+}
+
+key_vault = {
+  name                       = "kv-secureplatformdev"
+  sku_name                   = "standard"
+  soft_delete_retention_days = 7
+  purge_protection_enabled   = false
+  enable_rbac_authorization  = true
+}
+
+aks = {
+  name           = "aks-secure-platform-dev"
+  dns_prefix     = "aks-secure-platform-dev"
+  node_pool_name = "system"
+  identity_type  = "SystemAssigned"
+}
+
+app_insights = {
+  name             = "appi-secure-platform-dev"
+  application_type = "web"
+}
+
+app_service = {
+  name                = "app-secure-platform-dev"
+  service_plan_name   = "asp-secure-platform-dev"
+  os_type             = "Linux"
+  sku_name            = "B1"
+  https_only          = true
+  minimum_tls_version = "1.2"
+}
+
+front_door = {
+  name                                       = "fd-secure-platform-dev"
+  sku_name                                   = "Standard_AzureFrontDoor"
+  endpoint_name                              = "ep-secure-platform-dev"
+  origin_group_name                          = "og-app"
+  load_balancing_sample_size                 = 4
+  load_balancing_successful_samples_required = 2
+  origin_name                                = "origin-app"
+  http_port                                  = 80
+  https_port                                 = 443
+  certificate_name_check_enabled             = true
+  route_name                                 = "route-app"
+  patterns_to_match                          = ["/*"]
+  supported_protocols                        = ["Http", "Https"]
+  https_redirect_enabled                     = true
+  rule_set_ids                               = []
 }

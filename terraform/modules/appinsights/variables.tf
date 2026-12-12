@@ -2,6 +2,10 @@ variable "name" {
   type = string
 }
 
+variable "application_type" {
+  type = string
+}
+
 variable "location" {
   type = string
 }
